@@ -17,6 +17,29 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleResize() {
+      if (window.innerWidth > 820) {
+        setMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (!isHome || typeof IntersectionObserver === "undefined") {
       setActiveSection("");
       return;

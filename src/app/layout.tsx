@@ -12,14 +12,6 @@ const plusJakarta = localFont({
   variable: "--font-jakarta",
 });
 
-const playfairItalic = localFont({
-  src: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2",
-  weight: "600",
-  style: "italic",
-  display: "swap",
-  variable: "--font-playfair",
-});
-
 const jetbrainsMono = localFont({
   src: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   weight: "100 800",
@@ -96,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${playfairItalic.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

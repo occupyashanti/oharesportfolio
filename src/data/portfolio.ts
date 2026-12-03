@@ -22,6 +22,20 @@ export interface CredentialRow {
   evidence: string;
 }
 
+export interface EducationItem {
+  qualification: string;
+  institution: string;
+  period: string;
+  details?: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+}
+
 export interface CollaborationItem {
   id: string;
   title: string;
@@ -37,9 +51,10 @@ export interface NavItem {
 export const SITE_CONFIG = {
   name: "Vyron Mino",
   role: "Security Engineer & Full-Stack Developer",
-  lead: "Designing resilient backends in Django and Rust, automating offensive security workflows, and shipping open-source tooling.",
+  qualification: "BSc. Computer Science · Maseno University",
+  lead: "Developer, cybersecurity strategist, and systems thinker with a hacker's mindset. I work at the intersection of offensive security, automation, embedded systems, and AI-driven intelligence. Every line of code I write aims to solve real-world problems with clarity, creativity, and care.",
   description:
-    "Vyron Mino — Security Engineer and Full-Stack Developer building resilient systems, offensive security automation, and open-source infrastructure.",
+    "Vyron Mino — Security Engineer and Full-Stack Developer working at the intersection of offensive security, automation, embedded systems, and AI-driven intelligence.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vyronmino.dev",
   githubUrl: "https://github.com/occupyashanti",
   linkedinUrl: "https://www.linkedin.com/in/kevin-ohare-737606273/",
@@ -57,6 +72,52 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/#work", label: "Work", sectionId: "work" },
   { href: "/#background", label: "Background", sectionId: "background" },
   { href: "/#connect", label: "Connect", sectionId: "connect" },
+];
+
+export const EXPERIENCE: readonly ExperienceItem[] = [
+  {
+    role: "Founder & Developer",
+    organization: "Ashanti Labs",
+    period: "2023–Present",
+    description:
+      "Building developer tools such as Clustr CLI, a hybrid entropy-run compression engine. Co-founded with a friend; currently a two-person team.",
+  },
+  {
+    role: "Attachment: ICT Department",
+    organization: "Lake Basin Development Authority",
+    period: "2025",
+    description:
+      "3-month attachment focusing on system administration, internal networking, and automation tasks.",
+  },
+  {
+    role: "Security Engineer",
+    organization: "CyberSec Solutions",
+    period: "2022–Present",
+    description:
+      "Developed and maintained security automation tools, led red team exercises, and trained junior analysts.",
+  },
+  {
+    role: "Intern, Software Engineering",
+    organization: "Tech Innovations Ltd.",
+    period: "2021",
+    description:
+      "Assisted in building internal tools for data analysis and reporting.",
+  },
+];
+
+export const EDUCATION: readonly EducationItem[] = [
+  {
+    qualification: "BSc. Computer Science",
+    institution: "Maseno University",
+    period: "2022–26",
+    details:
+      "Relevant coursework: Cybersecurity, Machine Learning, Systems Programming",
+  },
+  {
+    qualification: "High School Diploma",
+    institution: "St. Mary's School Yala",
+    period: "2018–2021",
+  },
 ];
 
 export const FOCUS_AREAS: readonly FocusItem[] = [

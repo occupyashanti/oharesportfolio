@@ -1,8 +1,11 @@
 import { ConnectSection } from "@/components/ConnectSection";
+import { HeroPortrait } from "@/components/HeroPortrait";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import {
   COLLABORATIONS,
   CREDENTIALS,
+  EDUCATION,
+  EXPERIENCE,
   FOCUS_AREAS,
   SITE_CONFIG,
 } from "@/data/portfolio";
@@ -36,24 +39,14 @@ export default function HomePage() {
         </div>
 
         <div className="wrap hero-stage">
-          <div className="hero-portrait">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/profile-cutout.png"
-              alt="Vyron Mino"
-              width={527}
-              height={753}
-            />
-          </div>
+          <HeroPortrait />
 
           <div className="hero">
-            <p className="hero-kicker">
-              {SITE_CONFIG.name} · {SITE_CONFIG.role}
-            </p>
+            <p className="hero-kicker">{SITE_CONFIG.qualification}</p>
 
             <h1 className="hero-title">
-              <span className="hero-line-sans">Resilient systems.</span>
-              <span className="hero-line-serif">Offensive precision.</span>
+              <span className="hero-line-sans">{SITE_CONFIG.name}.</span>
+              <span className="hero-line-accent">{SITE_CONFIG.role}.</span>
             </h1>
 
             <p className="lead">{SITE_CONFIG.lead}</p>
@@ -103,10 +96,56 @@ export default function HomePage() {
           className="section-band"
           aria-labelledby="background-heading"
         >
-          <p className="section-kicker">Capabilities &amp; track record</p>
+          <p className="section-kicker">Experience, education &amp; skills</p>
           <h2 id="background-heading">Background</h2>
 
           <div className="background-stack">
+            <div>
+              <h3 className="subhead">Work experience</h3>
+              <div className="timeline-list">
+                {EXPERIENCE.map((item) => (
+                  <div
+                    key={`${item.role}-${item.organization}`}
+                    className="timeline-row"
+                  >
+                    <span className="timeline-period">{item.period}</span>
+                    <div className="timeline-content">
+                      <h4>
+                        {item.role}{" "}
+                        <span className="timeline-org">
+                          – {item.organization}
+                        </span>
+                      </h4>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="subhead">Education</h3>
+              <div className="timeline-list">
+                {EDUCATION.map((item) => (
+                  <div
+                    key={`${item.qualification}-${item.institution}`}
+                    className="timeline-row"
+                  >
+                    <span className="timeline-period">{item.period}</span>
+                    <div className="timeline-content">
+                      <h4>
+                        {item.qualification}{" "}
+                        <span className="timeline-org">
+                          – {item.institution}
+                        </span>
+                      </h4>
+                      {item.details && <p>{item.details}</p>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div>
               <h3 className="subhead">Engineering &amp; security focus</h3>
               <div className="editorial-grid">

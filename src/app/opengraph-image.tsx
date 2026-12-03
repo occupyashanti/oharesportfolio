@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          {`${SITE_CONFIG.name} · ${SITE_CONFIG.role}`}
+          {SITE_CONFIG.qualification}
         </div>
         <div
           style={{
@@ -46,22 +46,20 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          RESILIENT SYSTEMS.
+          {`${SITE_CONFIG.name.toUpperCase()}.`}
         </div>
         <div
           style={{
-            fontSize: "76px",
-            fontWeight: 600,
-            fontStyle: "italic",
-            fontFamily: "serif",
-            letterSpacing: "-0.01em",
+            fontSize: "48px",
+            fontWeight: 800,
+            letterSpacing: "-0.025em",
             lineHeight: 1.05,
             textTransform: "uppercase",
             color: "#F25C2A",
             marginBottom: "28px",
           }}
         >
-          OFFENSIVE PRECISION.
+          {`${SITE_CONFIG.role.toUpperCase()}.`}
         </div>
         <div
           style={{
